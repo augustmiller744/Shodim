@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import { EventFrame, EventStatus } from "@/components/shodim/event-screen";
+import { previewState, withoutPreview, type Query } from "@/lib/screen-state";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -6,24 +9,48 @@ import { getEvent } from "@/lib/shodim-db";
 import { currentUser } from "@/lib/shodim-auth";
 import { savedEvents } from "@/lib/shodim-saved";
 import { changeSavedEvent } from "@/app/shodim-actions";
-import { formatDate, formatPrice } from "@/lib/shodim";
+import { formatDate, formatPrice, type Show } from "@/lib/shodim";
 
 export const dynamic = "force-dynamic";
 
 export default async function EventPage({ params, searchParams }: PageProps<"/events/[slug]">) {
-  const [{ slug }, query, user] = await Promise.all([params, searchParams, currentUser()]);
-  const show = await getEvent(slug);
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
+  const state = previewState(query.state);
+  const retry = withoutPreview(`/events/${encodeURIComponent(slug)}`, query);
+  const previous = query.from === "discover" ? "/discover" : "/";
+  if (state) return <EventStatus state={state} retry={retry} back={previous} />;
+
+  let show;
+  try {
+    show = await getEvent(slug);
+  } catch (error) {
+    console.error("Не удалось загрузить событие", error);
+    return <EventStatus state="error" retry={retry} back={previous} />;
+  }
   if (!show) notFound();
-  const saved = user?.role === "user" && (await savedEvents(user)).some(event => event.slug === slug);
+  return <Suspense fallback={<EventStatus state="loading" retry={retry} back={previous} />}>
+    <EventDetails show={show} query={query} retry={retry} />
+  </Suspense>;
+}
+
+async function EventDetails({ show, query, retry }: { show: Show; query: Query; retry: string }) {
+  const { slug } = show;
   const requested = typeof query.date === "string" ? query.date : typeof query.day === "string" ? `2026-12-${query.day}` : "";
   const day = show.days.find(date => date === requested) ?? show.days.find(date => date === "2026-12-26") ?? show.days[0];
   const fromDiscover = query.from === "discover";
   const back = fromDiscover ? "/discover" : `/?date=${day}`;
 
+  let user;
+  let saved = false;
+  try {
+    user = await currentUser();
+    if (user?.role === "user") saved = (await savedEvents(user)).some(event => event.slug === slug);
+  } catch (error) {
+    console.error("Не удалось загрузить данные карточки", error);
+    return <EventStatus state="error" retry={retry} back={back} />;
+  }
   return (
-    <main className="shodim-shell event-screen">
-      <header className="event-nav"><Link className="round-button" href={back} aria-label={fromDiscover ? "Назад к подбору" : "Назад к афише"}>
-        <AppIcon name="back" size={20} /></Link><span>О событии</span></header>
+    <EventFrame back={back}>
       <article className="event-grid">
         <img className="event-poster" src={`/shodim/${show.detailCover ?? show.cover}`} width="335" height="188"
           alt={`Афиша «${show.title}»`} />
@@ -51,6 +78,6 @@ export default async function EventPage({ params, searchParams }: PageProps<"/ev
         {user?.role === "admin" && <Button asChild variant="outline"><Link href={`/admin?edit=${show.slug}`}>Редактировать в админ-панели</Link></Button>}
         <Button asChild><Link href={back}>{fromDiscover ? "Вернуться к подбору" : "Вернуться к афише"}</Link></Button>
       </div>
-    </main>
+    </EventFrame>
   );
 }

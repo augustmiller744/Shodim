@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { AppIcon } from "./app-icons";
 
@@ -16,7 +15,7 @@ export function ScreenNotice({ state, title, description, href, action }: Notice
       <span className="status-icon"><AppIcon name="ticket" /></span>
       <h2 id="status-title">{title}</h2>
       <p role={state === "error" ? "alert" : "status"}>{description}</p>
-      <Button asChild><Link href={href}>{action}</Link></Button>
+      <Button asChild><a href={href}>{action}</a></Button>
     </section>
   );
 }
