@@ -65,7 +65,7 @@ export function Playbill({ shows, settings, account }: { shows: Show[]; settings
       disabled={!interactive} onClick={() => select("genre", "Все")}>{genre}<AppIcon name="close" size={14} /></button>}
 
     <section className="collection" aria-labelledby="daily">
-      <h2 id="daily">Для тебя ({matching.length})</h2>
+      <h2 id="daily">Для тебя ({daily.length})</h2>
       {daily.length ? <ul className="rail">{daily.map(show => <ShowCard key={show.slug} show={show} date={date} />)}</ul>
         : <p className="empty" role="status">На {formatDate(date)} таких показов нет.</p>}
     </section>
