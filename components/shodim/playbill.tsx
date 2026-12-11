@@ -67,7 +67,7 @@ export function Playbill({ shows, settings, account }: { shows: Show[]; settings
     <section className="collection" aria-labelledby="daily">
       <h2 id="daily">Для тебя ({daily.length})</h2>
       {daily.length ? <ul className="rail">{daily.map(show => <ShowCard key={show.slug} show={show} date={date} />)}</ul>
-        : <p className="empty" role="status">На {formatDate(date)} таких показов нет.</p>}
+        : <p className="empty" role="status">На {formatDate(date)} таких показов нет. Выберите другую дату или жанр.</p>}
     </section>
     {weekly.length > 0 && <section className="collection" aria-labelledby="weekly">
       <h2 id="weekly">{weekOnly ? "На этой неделе" : "Все события"}</h2>
