@@ -87,3 +87,22 @@ npm run test:e2e
 ```
 
 E2E-тесты создают отдельный временный файл SQLite с тестовыми аккаунтами. Параметры интерфейса описаны в [DESIGN.md](DESIGN.md), таблицы — в [docs/schema.md](docs/schema.md).
+
+## КТ-2 · Состояния экранов
+
+Запусти локальную версию по инструкции выше. [UI-kit и соответствия токенов](DESIGN.md). Ссылки открывают афишу и карточку события на стартовых данных под гостем. Параметр `state` фиксирует состояние до перехода по ссылке или действию. Обычные адреса `/` и `/events/sweeney-todd` используют данные приложения. Настоящее отсутствие события возвращает HTTP 404. При проверке по публичному адресу подставь домен развёрнутой версии вместо `http://127.0.0.1:3000`.
+
+| Экран | Состояние | Адрес | Что видно | Скриншоты, px |
+| --- | --- | --- | --- | --- |
+| Афиша | Успех | [`/?state=success`](http://127.0.0.1:3000/?state=success) | Три события в подборке выбранного дня | [375](docs/screens/playbill-success-375.png) · [768](docs/screens/playbill-success-768.png) · [1440](docs/screens/playbill-success-1440.png) |
+| Афиша | Загрузка | [`/?state=loading`](http://127.0.0.1:3000/?state=loading) | Статус и три заготовки карточек на широком экране | [375](docs/screens/playbill-loading-375.png) · [768](docs/screens/playbill-loading-768.png) · [1440](docs/screens/playbill-loading-1440.png) |
+| Афиша | Пусто | [`/?state=empty`](http://127.0.0.1:3000/?state=empty) | Сообщение об отсутствии показов и «Обновить афишу» | [375](docs/screens/playbill-empty-375.png) · [768](docs/screens/playbill-empty-768.png) · [1440](docs/screens/playbill-empty-1440.png) |
+| Афиша | Ошибка | [`/?state=error`](http://127.0.0.1:3000/?state=error) | Сообщение об ошибке и «Повторить загрузку» | [375](docs/screens/playbill-error-375.png) · [768](docs/screens/playbill-error-768.png) · [1440](docs/screens/playbill-error-1440.png) |
+| Карточка события | Успех | [`/events/sweeney-todd?state=success`](http://127.0.0.1:3000/events/sweeney-todd?state=success) | Площадка, дата, время и минимальная цена «Суини Тодд» | [375](docs/screens/event-success-375.png) · [768](docs/screens/event-success-768.png) · [1440](docs/screens/event-success-1440.png) |
+| Карточка события | Загрузка | [`/events/sweeney-todd?state=loading`](http://127.0.0.1:3000/events/sweeney-todd?state=loading) | Статус и заготовка обложки с текстом | [375](docs/screens/event-loading-375.png) |
+| Карточка события | Пусто | [`/events/sweeney-todd?state=empty`](http://127.0.0.1:3000/events/sweeney-todd?state=empty) | Событие недоступно, ссылка на афишу | [375](docs/screens/event-empty-375.png) |
+| Карточка события | Ошибка | [`/events/sweeney-todd?state=error`](http://127.0.0.1:3000/events/sweeney-todd?state=error) | Сведения не загрузились, повторная попытка для того же события | [375](docs/screens/event-error-375.png) |
+
+Ручная правка [f667176](https://github.com/augustmiller744/Shodim/commit/f66717649737460579f2afb72015f06193d47f46) меняет подпись кнопки выбора жанра на «Фильтрация». Она видна на 768 и 1440 px, на телефоне фильтр открывается кнопкой с иконкой.
+
+Чтобы переснять 18 PNG, запусти сайт со стартовой SQLite и выполни `node scripts/capture-screens.mjs` из корня проекта. Скрипту нужен Chromium для Playwright. Для другого локального порта укажи `SHODIM_SCREENSHOT_ORIGIN`, для уже установленного браузера Chromium — путь в `SHODIM_TEST_CHROMIUM`.
