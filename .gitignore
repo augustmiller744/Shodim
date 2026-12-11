@@ -8,6 +8,7 @@ playwright-report/
 *.tsbuildinfo
 coverage/
 .data/
+/supabase/.temp/
 .DS_Store
 
 # Local previews, working copies and other coursework

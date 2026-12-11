@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { ages, covers, genres, type EventInput, type Show } from "@/lib/shodim";
 
@@ -25,6 +25,11 @@ export function AdminEventForm({ event, onSave, onCancel, pending }: {
   function changeField(name: keyof typeof initialFields, value: string) {
     setFields(current => ({ ...current, [name]: value }));
   }
+  function changeText(name: "title" | "venue" | "stage" | "description", event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    const input = event.currentTarget;
+    input.setCustomValidity(input.value && !input.value.trim() ? "Введи текст. В поле сейчас только пробелы." : "");
+    changeField(name, input.value);
+  }
   function submit(form: FormEvent<HTMLFormElement>) {
     form.preventDefault();
     onSave({
@@ -38,7 +43,7 @@ export function AdminEventForm({ event, onSave, onCancel, pending }: {
       <fieldset disabled={pending} className="form-grid">
         {textFields.map(([name, label]) => (
           <label key={name} className={name === "title" ? "wide-field" : undefined}>
-            {label}<input required maxLength={120} value={fields[name]} onChange={e => changeField(name, e.target.value)} />
+            {label}<input required maxLength={120} value={fields[name]} onChange={e => changeText(name, e)} />
           </label>
         ))}
         <label>Жанр<select value={fields.genre} onChange={e => changeField("genre", e.target.value)}>
@@ -67,7 +72,7 @@ export function AdminEventForm({ event, onSave, onCancel, pending }: {
           {covers.map(([file, label]) => <option key={file} value={file}>{label}</option>)}
         </select></label>
         <label className="wide-field">Описание<textarea required rows={4} maxLength={2000}
-          value={fields.description} onChange={e => changeField("description", e.target.value)} /></label>
+          value={fields.description} onChange={e => changeText("description", e)} /></label>
         <div className="wide-field admin-form-actions">
           <Button type="submit">{pending ? "Сохраняем…" : event ? "Сохранить изменения" : "Создать событие"}</Button>
           <Button type="button" variant="outline" onClick={onCancel}>Отмена</Button>

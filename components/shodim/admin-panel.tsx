@@ -7,11 +7,19 @@ import { Brand } from "@/components/shodim/app-icons";
 import { formatDate, formatPrice, type EventInput, type Show, type SiteSettings } from "@/lib/shodim";
 
 async function write<T>(path: string, method: "POST" | "PATCH" | "DELETE", body: object): Promise<T> {
-  const response = await fetch(path, {
-    method,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
+  let response: Response;
+  try {
+    response = await fetch(path, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new Error("Связь с сервером прервалась. Обнови страницу и проверь, сохранилось ли изменение.");
+  }
+  if (response.status >= 500) {
+    throw new Error("Сервер временно недоступен. Обнови страницу и проверь, сохранилось ли изменение.");
+  }
   if (response.status === 204) return undefined as T;
   const result = await response.json().catch(() => null);
   if (!response.ok) throw new Error(result?.error ?? "Сервер не сохранил изменения. Попробуй еще раз.");

@@ -1,5 +1,9 @@
 # Правила учебного продукта
 
+## Ограничения агента
+
+Действующие правила проекта, включая применение миграций, изменение RLS, удаление данных, установку пакетов и защиту секретов, собраны в [AGENTS.md](AGENTS.md#ограничения-агента).
+
 Это стартовая заготовка: адаптируйте её на паре 2. Продукт описан в PRODUCT.md.
 Стек: Next.js 16 App Router, React 19, TypeScript 5, Tailwind 4, shadcn/ui-style Button на Radix Slot. Точные версии фиксирует package-lock.json.
 Команды: npm run dev; npm run typecheck; npm test; npm run test:e2e; npm run build.

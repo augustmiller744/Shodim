@@ -26,6 +26,8 @@ test("обычный пользователь не может открыть а�
   const guest = await page.request.post("/api/admin/events", { data: {} });
   expect(guest.status()).toBe(401);
   await login(page, "user");
+  await page.goto("/profile");
+  await expect(page.getByText("Открой событие в афише и нажми «Сохранить событие».")).toBeVisible();
   const denied = await page.goto("/admin");
   expect(denied?.status()).toBe(403);
   await expect(page.getByRole("heading", { name: "Доступ ограничен" })).toBeVisible();
@@ -49,7 +51,12 @@ test("админ управляет событием через HTTP API", async
   expect(invalid.status()).toBe(422);
   const title = `Проверка API ${Date.now()}`;
   await page.getByRole("button", { name: "Добавить событие" }).click();
-  await page.getByLabel("Название события").fill(title);
+  const titleField = page.getByLabel("Название события");
+  await titleField.fill("   ");
+  await page.getByRole("button", { name: "Создать событие" }).click();
+  await expect(titleField).toBeFocused();
+  expect(await titleField.evaluate((element: HTMLInputElement) => element.validationMessage)).toContain("только пробелы");
+  await titleField.fill(title);
   await page.getByLabel("Площадка").fill("Тестовый театр");
   await page.getByLabel("Сцена").fill("Основная сцена");
   await page.getByLabel("Цена от, ₽").fill("2500");
@@ -67,6 +74,9 @@ test("админ управляет событием через HTTP API", async
   await page.reload();
   const row = page.getByRole("listitem").filter({ hasText: title });
   await row.getByRole("button", { name: "Изменить" }).click();
+  const otherTab = await page.context().newPage();
+  await otherTab.goto(`/admin?edit=${event.slug}`);
+  await expect(otherTab.getByLabel("Цена от, ₽")).toHaveValue("2500");
   await page.getByLabel("Цена от, ₽").fill("3100");
   const [edited] = await Promise.all([
     page.waitForResponse(response => response.url().endsWith(`/api/admin/events/${event.slug}`) && response.request().method() === "PATCH"),
@@ -74,6 +84,15 @@ test("админ управляет событием через HTTP API", async
   ]);
   expect(edited.status()).toBe(200);
   expect((await edited.json()).event.price).toBe(3100);
+
+  await otherTab.getByLabel("Цена от, ₽").fill("3200");
+  const [conflict] = await Promise.all([
+    otherTab.waitForResponse(response => response.url().endsWith(`/api/admin/events/${event.slug}`) && response.request().method() === "PATCH"),
+    otherTab.getByRole("button", { name: "Сохранить изменения" }).click(),
+  ]);
+  expect(conflict.status()).toBe(409);
+  await expect(otherTab.getByRole("main").getByRole("alert")).toContainText("Обнови страницу");
+  await otherTab.close();
 
   const oldVersion = await page.request.delete(`/api/admin/events/${event.slug}`, {
     data: { version: event.version }, headers: { Origin: new URL(page.url()).origin },

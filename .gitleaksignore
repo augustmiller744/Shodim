@@ -1,0 +1,4 @@
+# Fixed local Playwright fixture for the temporary SQLite visitor account.
+1401572e59ba914456f68f45ec08a235007b32e5:playwright.config.ts:credential-literal:5
+# Fixed local Playwright fixture for the temporary SQLite administrator account.
+1401572e59ba914456f68f45ec08a235007b32e5:playwright.config.ts:credential-literal:6
