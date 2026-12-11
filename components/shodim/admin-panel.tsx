@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { AdminEventForm } from "@/components/shodim/admin-event-form";
+import { Brand } from "@/components/shodim/app-icons";
 import { formatDate, formatPrice, type EventInput, type Show, type SiteSettings } from "@/lib/shodim";
 
 async function write<T>(path: string, method: "POST" | "PATCH" | "DELETE", body: object): Promise<T> {
@@ -104,25 +105,16 @@ export function AdminPanel({ initialEvents, initialSettings, initialEdit, accoun
   }
 
   return (
-    <div className="admin-shell">
-      <aside className="admin-sidebar">
-        <a className="wordmark" href="/">сходим</a>
-        <nav aria-label="Разделы админ-панели">
+    <main className="shodim-shell admin-main">
+      <header className="brand-bar"><Brand />{account}</header>
+      <h1>Админ-панель</h1>
+      <div className="admin-shortcut"><a href="/">Открыть афишу ↗</a></div>
+      <nav className="admin-tabs" aria-label="Разделы админ-панели">
           <button type="button" aria-current={section === "events" ? "page" : undefined} disabled={busy}
             onClick={() => switchSection("events")}>События</button>
           <button type="button" aria-current={section === "settings" ? "page" : undefined} disabled={busy}
             onClick={() => switchSection("settings")}>Настройки афиши</button>
-        </nav>
-      </aside>
-
-      <main className="admin-main">
-        <header className="admin-header">
-          <h1>Админ-панель</h1>
-          <div className="admin-header-actions">
-            <Button asChild size="sm" variant="outline"><a href="/">Открыть афишу</a></Button>
-            {account}
-          </div>
-        </header>
+      </nav>
 
         {section === "events" ? (
           <section aria-labelledby="admin-section-heading">
@@ -178,7 +170,6 @@ export function AdminPanel({ initialEvents, initialSettings, initialEdit, accoun
             <Button variant="destructive" type="button" disabled={busy} onClick={deleteEvent}>{pending ? "Удаляем…" : "Удалить событие"}</Button>
           </div>
         </dialog>
-      </main>
-    </div>
+    </main>
   );
 }

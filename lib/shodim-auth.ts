@@ -3,8 +3,9 @@ import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
 import { database } from "@/lib/shodim-db";
+import { cloudEnabled, cloudSignIn, cloudSignOut, cloudViewer } from "@/lib/shodim-cloud";
 
-export type Viewer = { name: string; role: "user" | "admin" };
+export type Viewer = { id: number | string; name: string; role: "user" | "admin" };
 
 export function homeForRole(role: Viewer["role"]) {
   return role === "admin" ? "/admin" : "/";
@@ -16,15 +17,17 @@ const deriveKey = promisify(scrypt);
 const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
 export async function currentUser(): Promise<Viewer | undefined> {
+  if (cloudEnabled) return cloudViewer();
   const token = (await cookies()).get(cookieName)?.value;
   if (!token) return undefined;
   return database().prepare(`
-    SELECT users.name, users.role FROM sessions JOIN users ON users.id = sessions.user_id
+    SELECT users.id, users.name, users.role FROM sessions JOIN users ON users.id = sessions.user_id
     WHERE sessions.token_hash = ? AND sessions.expires_at > ?
   `).get(hashToken(token), Date.now()) as Viewer | undefined;
 }
 
 export async function signIn(username: string, password: string): Promise<Viewer["role"] | undefined> {
+  if (cloudEnabled) return cloudSignIn(username, password);
   const db = database();
   const user = db.prepare("SELECT id, password_hash, role FROM users WHERE username = ?").get(username) as
     { id: number; password_hash: string; role: Viewer["role"] } | undefined;
@@ -55,6 +58,7 @@ export async function signIn(username: string, password: string): Promise<Viewer
 }
 
 export async function signOut() {
+  if (cloudEnabled) return cloudSignOut();
   const jar = await cookies();
   const token = jar.get(cookieName)?.value;
   if (token) database().prepare("DELETE FROM sessions WHERE token_hash = ?").run(hashToken(token));

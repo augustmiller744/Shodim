@@ -9,3 +9,9 @@ playwright-report/
 coverage/
 .data/
 .DS_Store
+
+# Local previews, working copies and other coursework
+/tmp/
+/output/
+/final-project/
+/porog-source-work/
