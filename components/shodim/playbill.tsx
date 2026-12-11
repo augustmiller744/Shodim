@@ -48,7 +48,7 @@ export function Playbill({ shows, settings, account }: { shows: Show[]; settings
       <h1>{settings.heading}</h1>
       <button className="round-button filter-button" type="button" aria-label="Фильтры по жанру"
         aria-haspopup="dialog" disabled={!interactive} data-filtered={genre !== "Все"} onClick={() => sheet.current?.showModal()}>
-        <AppIcon name="filter" /><span className="desktop-filter-label">Фильтры</span>
+        <AppIcon name="filter" /><span className="desktop-filter-label">Фильтрация</span>
       </button>
     <section className="calendar" aria-label="Даты показов">
       <p className="month"><AppIcon name="calendar" size={16} />{formatDate(date, { month: "long", year: "numeric" })}</p>
