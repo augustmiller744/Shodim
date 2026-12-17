@@ -22,6 +22,9 @@ export default async function EventPage({ params, searchParams }: PageProps<"/ev
 
   let show;
   try {
+    if (slug === "sweeney-todd" && query.kt4 === "check-load") {
+      throw new Error("KT4_EVENT_LOAD: учебный сбой загрузки карточки");
+    }
     show = await getEvent(slug);
   } catch (error) {
     console.error("Не удалось загрузить событие", error);
