@@ -19,7 +19,8 @@ export function Playbill({ shows, settings, account }: { shows: Show[]; settings
   const dates = [...new Set([...initialDates, ...shows.flatMap(show => show.days)])].sort();
   const date = dates.find(day => day === params.get("date")) ?? defaultDate;
   const genre = genres.find(value => value === params.get("genre")) ?? "Все";
-  const matching = shows.filter(show => genre === "Все" || show.genre === genre);
+  const activeGenre = genre === "Все" ? undefined : genre;
+  const matching = shows.filter(show => !activeGenre || show.genre === activeGenre);
   const daily = matching.filter(show => show.days.includes(date));
   const weekly = [...matching.slice(1), ...matching.slice(0, 1)];
   const weekOnly = shows.every(show => show.days.every(day => initialDates.includes(day)));
@@ -66,13 +67,13 @@ export function Playbill({ shows, settings, account }: { shows: Show[]; settings
 
     <section className="collection" aria-labelledby="daily">
       <h2 id="daily">Для тебя ({daily.length})</h2>
-      {daily.length ? <ul className="rail">{daily.map(show => <ShowCard key={show.slug} show={show} date={date} />)}</ul>
+      {daily.length ? <ul className="rail">{daily.map(show => <ShowCard key={show.slug} show={show} date={date} genre={activeGenre} />)}</ul>
         : <p className="empty" role="status">На {formatDate(date)} таких показов нет. Выберите другую дату или жанр.</p>}
     </section>
     {weekly.length > 0 && <section className="collection" aria-labelledby="weekly">
       <h2 id="weekly">{weekOnly ? "На этой неделе" : "Все события"}</h2>
       <ul className="show-list">{weekly.map(show => <ShowCard key={show.slug} show={show}
-        date={show.days.includes(date) ? date : show.days[0]} compact />)}</ul>
+        date={date} genre={activeGenre} compact />)}</ul>
     </section>}
 
     <dialog ref={sheet} className="filter-sheet" aria-labelledby="filter-title"

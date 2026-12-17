@@ -38,7 +38,11 @@ async function EventDetails({ show, query, retry }: { show: Show; query: Query; 
   const requested = typeof query.date === "string" ? query.date : typeof query.day === "string" ? `2026-12-${query.day}` : "";
   const day = show.days.find(date => date === requested) ?? show.days.find(date => date === "2026-12-26") ?? show.days[0];
   const fromDiscover = query.from === "discover";
-  const back = fromDiscover ? "/discover" : `/?date=${day}`;
+  const listingDate = typeof query.listingDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(query.listingDate)
+    ? query.listingDate : day;
+  const filters = new URLSearchParams({ date: listingDate });
+  if (query.genre === show.genre) filters.set("genre", show.genre);
+  const back = fromDiscover ? "/discover" : `/?${filters}`;
 
   let user;
   let saved = false;
