@@ -1,0 +1,9 @@
+## Runtime Logs
+
+**Project:** prj_0myDXW4GoRI5mlEYTWLfyeIscw2T
+**Time range:** 2026-12-17T17:44:47.196Z → 2026-12-17T18:04:47.196Z
+
+### 2026-12-17T18:04:33.754Z GET /events/sweeney-todd [error/function]
+dep=dpl_DJ92EJampj9N2WGFDprpoLMTbtdk request=hbrkq-1797530673016-b0068e60bd72 domain=shodim.vercel.app environment=production region=iad1 runtime=nodejs24.x stream=stderr
+    Не удалось загрузить событие Error: KT4_EVENT_LOAD: учебный сбой загрузки карточки
+        at s (.next/server/app/events/[slug]/page.js:3:1259)

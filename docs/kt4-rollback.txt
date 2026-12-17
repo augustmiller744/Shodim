@@ -1,0 +1,35 @@
+Vercel / list_deployments   project=shodim   target=production   3 results
+
+Created (UTC)             State     Target      Deployment ID
+2026-12-17T18:05:19.335Z  READY     production  dpl_6azdNtBnYcgAVEUbGZ39dYxGi7ti
+    shodim-5yltqup5v-augustmiller444-3742.vercel.app
+2026-12-17T18:03:53.464Z  READY     production  dpl_DJ92EJampj9N2WGFDprpoLMTbtdk
+    shodim-4v86lwoyz-augustmiller444-3742.vercel.app
+2026-12-17T18:02:14.575Z  READY     production  dpl_2UydPV4zTgZhYpRYvz8hHy8L8H3d
+    shodim-7zdt7b4ip-augustmiller444-3742.vercel.app
+
+Vercel / get_deployment   shodim.vercel.app
+{
+  "id": "dpl_6azdNtBnYcgAVEUbGZ39dYxGi7ti",
+  "readyState": "READY",
+  "alias": [
+    "shodim.vercel.app",
+    "shodim-augustmiller444-3742.vercel.app"
+  ]
+}
+
+$ git log -2 --format="%h %cI %s%n%b"
+b97dc0e 2026-12-17T21:04:54+03:00 fix: откатить сбой, из-за которого не открывалась карточка по контрольной ссылке
+This reverts commit 8b6725c4a02e446eaab88b0cbe4f798abcfad6cf.
+
+Зачем: после события KT4_EVENT_LOAD вернуть показ площадки, времени и цены по проверочному адресу.
+
+8b6725c 2026-12-17T21:03:24+03:00 feat: проверить обработку сбоя загрузки карточки в Vercel
+Зачем: для учебного отката воспроизвести ошибку только в карточке Суини Тодд с параметром kt4=check-load, не затрагивая обычных посетителей.
+
+
+$ git diff --exit-code 6d8c8e6 b97dc0e
+exit code: 0
+
+2026-12-17T18:05:54.085806+00:00 https://shodim.vercel.app after
+PASS /events/sweeney-todd?date=2026-12-24&kt4=check-load  Суини Тодд / Театр на Таганке / 24 декабря / 19:00 / 4 500 ₽
