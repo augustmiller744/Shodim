@@ -1,0 +1,103 @@
+Shodim / KT-4 / red
+UTC 2026-12-17T17:56:50Z
+git clone --no-local (fresh checkout)
+git rev-parse HEAD: 99336bde039c76cd0cc000fc70ec73f16737fa0e
+git status --porcelain: clean
+OS: Linux x86_64 / Node v24.24.0 / Chromium 158.0.8127.0
+Playwright: @sparticuz/chromium 158.0.1 / temporary SQLite
+
+> npm ci --offline --no-fund --no-audit
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 102 packages in 16s
+exit code: 0
+
+> npm run test:e2e -- playbill-return.spec.ts
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> technical-literacy-starter@1.0.0 test:e2e
+> playwright test playbill-return.spec.ts
+
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/playbill-return.spec.ts:14:1 › А1 · дата, жанр, площадка, время и цена выбранного показа (7.8s)
+  ✘  2 [chromium] › tests/e2e/playbill-return.spec.ts:31:1 › А2 · после перезагрузки карточки и возврата видны только концерты (11.6s)
+  ✘  3 [chromium] › tests/e2e/playbill-return.spec.ts:50:1 › А3 · недельная карточка показывает дату сеанса, стрелка возвращает в пустой день (8.6s)
+
+
+  1) [chromium] › tests/e2e/playbill-return.spec.ts:31:1 › А2 · после перезагрузки карточки и возврата видны только концерты
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('region', { name: /^Для тебя/ }).getByRole('link')
+    Expected: 2
+    Received: 3
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('region', { name: /^Для тебя/ }).getByRole('link') with timeout 5000ms
+      - waiting for getByRole('region', { name: /^Для тебя/ }).getByRole('link')
+        14 × locator resolved to 3 elements
+           - unexpected value "3"
+
+
+      41 |
+      42 |   await expect(day(page, 26)).toHaveAttribute("aria-pressed", "true");
+    > 43 |   await expect(links).toHaveCount(2);
+         |                       ^
+      44 |   await expect(daily(page).getByRole("heading")).toHaveText("Для тебя (2)");
+      45 |   await expect(page.getByRole("button", { name: "Сбросить фильтр «Концерт»" })).toBeVisible();
+      46 |   await expect(links).toContainText([/Ночной соул/, /Джаз после шести/]);
+        at /workspace/scratch/2ede24dfd170/kt4-work/red.StOMTX/tests/e2e/playbill-return.spec.ts:43:23
+
+    Error Context: test-results/playbill-return-А2-·-после-0507f-врата-видны-только-концерты-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/playbill-return-А2-·-после-0507f-врата-видны-только-концерты-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/playbill-return-А2-·-после-0507f-врата-видны-только-концерты-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests/e2e/playbill-return.spec.ts:50:1 › А3 · недельная карточка показывает дату сеанса, стрелка возвращает в пустой день
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('button', { name: /^21 декабря/ })
+    Expected: "true"
+    Received: "false"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('button', { name: /^21 декабря/ }) with timeout 5000ms
+      - waiting for getByRole('button', { name: /^21 декабря/ })
+        12 × locator resolved to <button type="button" aria-pressed="false" aria-label="21 декабря 2026 г.">…</button>
+           - unexpected value "false"
+
+
+      58 |   await page.getByRole("link", { name: "Назад к афише" }).click();
+      59 |
+    > 60 |   await expect(day(page, 21)).toHaveAttribute("aria-pressed", "true");
+         |                               ^
+      61 |   await expect(page.getByRole("button", { name: "Сбросить фильтр «Мюзикл»" })).toBeVisible();
+      62 |   await expect(empty).toHaveText(hint);
+      63 |   await expect(daily(page).getByRole("link")).toHaveCount(0);
+        at /workspace/scratch/2ede24dfd170/kt4-work/red.StOMTX/tests/e2e/playbill-return.spec.ts:60:31
+
+    Error Context: test-results/playbill-return-А3-·-недел-92995-ка-возвращает-в-пустой-день-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/playbill-return-А3-·-недел-92995-ка-возвращает-в-пустой-день-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/playbill-return-А3-·-недел-92995-ка-возвращает-в-пустой-день-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tests/e2e/playbill-return.spec.ts:31:1 › А2 · после перезагрузки карточки и возврата видны только концерты
+    [chromium] › tests/e2e/playbill-return.spec.ts:50:1 › А3 · недельная карточка показывает дату сеанса, стрелка возвращает в пустой день
+  1 passed (51.8s)
+exit code: 1

@@ -1,0 +1,110 @@
+Shodim / KT-4 / green
+UTC 2026-12-17T17:58:41Z
+git clone --no-local (fresh checkout)
+git rev-parse HEAD: 877229218e337c466cf61cae9598b5bdadb65108
+git status --porcelain: clean
+OS: Linux x86_64 / Node v24.24.0 / Chromium 158.0.8127.0
+Playwright: @sparticuz/chromium 158.0.1 / temporary SQLite
+
+> npm ci --offline --no-fund --no-audit
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 102 packages in 26s
+exit code: 0
+
+> npx --no-install next typegen
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Generating route types...
+✓ Types generated successfully
+exit code: 0
+
+> npm run typecheck
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> technical-literacy-starter@1.0.0 typecheck
+> tsc --noEmit
+
+exit code: 0
+
+> npm test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> technical-literacy-starter@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /workspace/scratch/2ede24dfd170/kt4-work/green.1vfUFQ
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:59:17
+   Duration  449ms (transform 57ms, setup 0ms, import 122ms, tests 27ms, environment 0ms)
+
+exit code: 0
+
+> npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> technical-literacy-starter@1.0.0 build
+> next build --webpack
+
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.ts took 391ms
+- Experiments (use with caution):
+  ✓ authInterrupts
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 14.6s
+  Running TypeScript ...
+  Finished TypeScript in 8.1s ...
+  Collecting page data using 8 workers ...
+  Generating static pages using 8 workers (0/10) ...
+  Generating static pages using 8 workers (2/10)
+  Generating static pages using 8 workers (4/10)
+  Generating static pages using 8 workers (7/10)
+✓ Generating static pages using 8 workers (10/10) in 743ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /admin
+├ ƒ /api/admin/events
+├ ƒ /api/admin/events/[slug]
+├ ƒ /api/admin/settings
+├ ƒ /api/health
+├ ƒ /discover
+├ ƒ /events/[slug]
+├ ƒ /events/[slug]/edit
+├ ƒ /login
+├ ○ /manifest.webmanifest
+└ ƒ /profile
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+exit code: 0
+
+> npm run test:e2e
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> technical-literacy-starter@1.0.0 test:e2e
+> playwright test
+
+
+Running 8 tests using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/daily-count.spec.ts:3:1 › счётчик соответствует карточкам после выбора жанра и даты (2.5s)
+  ✓  2 [chromium] › tests/e2e/playbill-return.spec.ts:14:1 › А1 · дата, жанр, площадка, время и цена выбранного показа (4.3s)
+  ✓  3 [chromium] › tests/e2e/playbill-return.spec.ts:31:1 › А2 · после перезагрузки карточки и возврата видны только концерты (9.0s)
+  ✓  4 [chromium] › tests/e2e/playbill-return.spec.ts:50:1 › А3 · недельная карточка показывает дату сеанса, стрелка возвращает в пустой день (5.7s)
+  ✓  5 [chromium] › tests/e2e/start.spec.ts:14:1 › афиша и карточка события (5.1s)
+  ✓  6 [chromium] › tests/e2e/start.spec.ts:25:1 › обычный пользователь не может открыть админку и изменить события (16.1s)
+  ✓  7 [chromium] › tests/e2e/start.spec.ts:41:1 › админ управляет событием через HTTP API (20.5s)
+  ✓  8 [chromium] › tests/e2e/start.spec.ts:118:1 › настройки афиши сохраняются через API (5.3s)
+
+  8 passed (1.5m)
+exit code: 0
